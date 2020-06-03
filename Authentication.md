@@ -1,6 +1,7 @@
 Authentication can be enabled in Script server via configuration (see [[auth|Server-configuration#auth]] configuration). At the moment the following auth providers are supported:
 * [LDAP](#ldap)
 * [Google OAuth](#google-oauth)  
+* [Gitlab OAuth](#gitlab-oauth)
 
 If authentication is *not* enabled, please refer to [No Auth](#no-auth) section  
 
@@ -57,6 +58,20 @@ User emails are the only information which Script server uses from the Google OA
 **allowed_users**  
 Google OAuth doesn't perform any access control itself. So any user with google account would be able to access your instance of Script server. To prevent it, there is a [[configuration property|Server-configuration#--allowed_users]] `allowed_users`, which is required in case of Google OAuth. Simply put the emails of all allowed users there (or you can even put &ast; for any user).  
 
+## Gitlab OAuth
+
+Script server can authenticate users via Gitlab server, hosted or cloud. How to acquire `client_id` and `secret` you
+can find at https://docs.gitlab.com/ee/integration/oauth_provider.html. Script server require API scope for fetching user's groups.
+
+Gitlab groups can be used in `allowed_users` and `admin_users`. Nested groups can be used using full path (`@some/nested/group`)
+
+Additional options:  
+* `url` - base url of Gitlab instance, default is `https://gitlab.com`  
+* `group_search` - limit of fetched groups, useful if users has too many groups  
+* `ttl` - time to cache user and group information before reread it from Gitlab server
+* `dump` - filename where to persist user/group information 
+* `session_expire_min` - user inactivity time before logged out
+ 
 ## No Auth
 Script server needs to identify users even if authentication is not enabled. Identification is needed for the same [Authentication purposes](#authentication-purposes)  
 
