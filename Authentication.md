@@ -60,19 +60,17 @@ Google OAuth doesn't perform any access control itself. So any user with google 
 
 ## Gitlab OAuth
 
-Script server can authenticate users via Gitlab server, hosted or cloud. How to acquire `client_id` and `secret` you
-can find at https://docs.gitlab.com/ee/integration/oauth_provider.html. Script server require API scope for fetching user's groups.
+Script server can authenticate users via Gitlab server, hosted or cloud. How to acquire `client_id` and `secret` you can find at https://docs.gitlab.com/ee/integration/oauth_provider.html. Script server require `read_user` scope or `api` if you want group support.
 
 Gitlab groups can be used in `allowed_users` and `admin_users`. Nested groups can be used using full path (`@some/nested/group`)
 
 Additional options:  
-* `url` - base url of Gitlab instance, default is `https://gitlab.com`  
-* `group_search` - limit of fetched groups, useful if users has too many groups  
-* `ttl` - time to cache user and group information before reread it from Gitlab server
-* `dump` - filename where to persist user/group information, if missed - only memory used (restarting app will logout all users)
-* `session_expire_min` - user inactivity time before logged out
-
-Attention: `dump` saving all users tokens in file, so this information may be disclosed by script server users
+* `url` - base url of Gitlab instance, default - `https://gitlab.com`  
+* `group_search` - search string used for filter groups, useful if users has too many groups, because only 100 first returned, default - do not filter
+* `ttl` - time to cache user and group information before check it from Gitlab server, default - cache forever and never check Gitlab again
+* `dump` - filename where to persist user/group information, default - only memory used (restarting app will logout all users)
+* `session_expire_min` - user inactivity time before logged out, default - never logout
+* `group_support` - import user's Gitlab groups, require 'api' scope, default - on
 
 ## No Auth
 Script server needs to identify users even if authentication is not enabled. Identification is needed for the same [Authentication purposes](#authentication-purposes)  
