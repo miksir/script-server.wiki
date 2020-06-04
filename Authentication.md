@@ -67,9 +67,9 @@ Gitlab groups can be used in `allowed_users` and `admin_users`. Nested groups ca
 Additional options:  
 * `url` - base url of Gitlab instance, default - `https://gitlab.com`  
 * `group_search` - search string used for filter groups, useful if users has too many groups, because only 100 first returned, default - do not filter
-* `ttl` - time to cache user and group information before check it from Gitlab server, default - cache forever and never check Gitlab again
-* `dump` - filename where to persist user/group information, default - only memory used (restarting app will logout all users)
-* `session_expire_min` - user inactivity time before logged out, default - never logout
+* `auth_info_ttl` - time to cache user and group information before check it from Gitlab server, default 0 - cache forever and never check Gitlab again
+* `state_dump_file` - filename where to persist user/group information, default - only memory used (restarting app will logout all users)
+* `session_expire_minutes` - user inactivity time before logged out, default - never logout
 * `group_support` - import user's Gitlab groups, require 'api' scope, default - on
 
 ## No Auth
