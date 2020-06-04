@@ -69,9 +69,11 @@ Additional options:
 * `url` - base url of Gitlab instance, default is `https://gitlab.com`  
 * `group_search` - limit of fetched groups, useful if users has too many groups  
 * `ttl` - time to cache user and group information before reread it from Gitlab server
-* `dump` - filename where to persist user/group information 
+* `dump` - filename where to persist user/group information, store only in memory is missed (restarting will logout all users) 
 * `session_expire_min` - user inactivity time before logged out
- 
+
+Attention: `dump` saving all users tokens in file, so this information may be disclosed by script server users
+
 ## No Auth
 Script server needs to identify users even if authentication is not enabled. Identification is needed for the same [Authentication purposes](#authentication-purposes)  
 
