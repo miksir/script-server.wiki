@@ -69,7 +69,7 @@ Additional options:
 * `url` - base url of Gitlab instance, default is `https://gitlab.com`  
 * `group_search` - limit of fetched groups, useful if users has too many groups  
 * `ttl` - time to cache user and group information before reread it from Gitlab server
-* `dump` - filename where to persist user/group information, store only in memory is missed (restarting will logout all users) 
+* `dump` - filename where to persist user/group information, if missed - only memory used (restarting app will logout all users)
 * `session_expire_min` - user inactivity time before logged out
 
 Attention: `dump` saving all users tokens in file, so this information may be disclosed by script server users
